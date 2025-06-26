@@ -8,7 +8,7 @@ function About() {
   };
 
   return (
-    <div className="bg-[#757571] flex flex-col md:flex-row items-center justify-center gap-8 py-10 px-4 md:px-10">
+    <div className="bg-[#757571] flex flex-col md:flex-row items-center justify-center gap-8 py-4 px-4 md:px-4">
       {/* Profile Image */}
       <div className="w-full max-w-xs md:max-w-sm flex justify-center">
         <img
@@ -23,7 +23,7 @@ function About() {
         <h2 id="about" className="text-[#C2C2C2] text-3xl font-bold mb-4">About <span className='text-[#08DADA]'>Me</span></h2>
         <h3 className="text-[#08DADA] text-xl font-bold">Graduate Civil Engineer</h3>
         <p className="text-white font-semibold mb-6 mt-4 text-sm sm:text-base">
-            <ul className='list-disc px-8'>
+            <ul className='list-disc px-8 text-justify'>
                 <li>Graduate Engineer of the Engineers Board of Kenya (EBK)</li>
                 <li>Graduate Member of The Institution of Engineers of Kenya (IEK).</li>
                 <li>Future Leaders Member of The Association of Consulting Engineers of Kenya (ACEK)</li>
@@ -32,8 +32,8 @@ function About() {
                 <li> Member of the American Society of Civil Engineers (ASCE).</li>
                 <li>Member of the Institution of Civil Engineers (ICE).</li>
                 <li>Member of The International Association of Engineers (IAENG).</li>
-                <li>Member of the Kenya Green Building Society (Youth Chapter) Computer literate with 
-                    effective written and oral communication skills.</li>
+                <li>Member of the Kenya Green Building Society (Youth Chapter) </li>
+                <li>Computer literate with effective written and oral communication skills.</li>
                 <li>Technical skills in structural design, road design and analysis software. 
                     (ProtaStructure, Prokon, Master series, Civil 3D, Drafting software-AutoCAD)</li>
                 <li>Passionate about mentorship.</li>

@@ -8,7 +8,7 @@ function Contact() {
     e.preventDefault();
 
     emailjs
-      .sendForm('form-portfolio', 'template_mu88dq7', form.current, 'rVwcPdRgXnuCydK4v')
+      .sendForm('form-portfolio', '', form.current, '')
       .then(
         () => {
           alert('Message sent successfully!');
