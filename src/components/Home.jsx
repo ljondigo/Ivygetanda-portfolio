@@ -1,14 +1,26 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { TypeAnimation } from 'react-type-animation';
 
 function Home() {
+
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  
+  const toggleMenu = () => setIsMenuOpen(prev => !prev);
+
   return (
     <div className="w-full  bg-[#061127] py-10">
       
       <div className="container mx-auto px-4 flex flex-wrap justify-between items-start md:items-center">
         <h3 className="text-[#08DADA] font-bold text-xl">Portfolio</h3>
+
+        <button onClick = {toggleMenu} id="menu-btn" className="md:hidden text-white focus:outline-none">
+       <img 
+        src={isMenuOpen ? "/icons/open-menu.png" : "/icons/close-menu.png"}
+       alt="harmburger" className="w-8 h-8" />
+      </button>
+
         <nav className="w-full md:w-auto hidden md:flex">
-          <ul className="text-[#BF8C73] flex flex-col  md:flex-row mt-4 md:mt-0 gap-2 md:gap-6">
+          <ul className="text-[#C2C2C2] flex flex-col  md:flex-row mt-4 md:mt-0 gap-2 md:gap-6">
             <a href="#home" className="text-[#C2C2C2] hover:text-[#08DADA] font-bold">Home</a>
             <a href="#about" className="text-[#C2C2C2] hover:text-[#08DADA] font-bold">About Me</a>
              <a href="#projects" className="text-[#C2C2C2] hover:text-[#08DADA] font-bold">Projects</a>
@@ -16,6 +28,20 @@ function Home() {
             <a href="#contact" className="text-[#C2C2C2] hover:text-[#08DADA] font-bold">Contact</a>
           </ul>
         </nav>
+
+        <div
+          className={`fixed top-0 left-0 h-full w-2/3 bg-[#061127] text-white z-40 transform transition-transform duration-300 ease-in-out
+          ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'} md:hidden`}
+        >
+          <ul className="flex flex-col mt-20 gap-4 pl-6  fix text-[#C2C2C2]">
+            <a href="#home" className="font-bold hover:text-white" onClick={toggleMenu}>Home</a>
+            <a href="#about" className="font-bold hover:text-white" onClick={toggleMenu}>About Me</a>
+            <a href="#services" className="font-bold hover:text-white" onClick={toggleMenu}>Projects</a>
+            <a href="#projects" className="font-bold hover:text-white" onClick={toggleMenu}>Researches</a>
+            <a href="#contact" className="font-bold hover:text-white" onClick={toggleMenu}>Contact</a>
+          </ul>
+        </div>
+
       </div>
 
       
@@ -79,7 +105,7 @@ function Home() {
               <img src="/icons/LinkedIn.png" alt="LinkedIn" className="w-8 h-8 hover:ring-2 hover:ring-[#08DADA]" />
             </a>
             <a href="https://drive.google.com/drive/folders/1Aeg-TSFQbGfnNeGxOCMATrnojStefQpc">
-              <button className="bg-[#08DADA] text-white mx-4 px-4 py-2 rounded-lg font-semibold hover:ring-2 hover:ring-white transition">
+              <button className="bg-[#08DADA] text-white px-4 py-2 rounded-lg font-semibold hover:ring-2 hover:ring-white transition">
                 Download CV
               </button>
             </a>
@@ -92,8 +118,7 @@ function Home() {
           <img
             src="/images/profilepic1.jpeg"
             alt="profile"
-            className="rounded-full object-cover w-[280px] h-[280px] sm:w-[300px]
-             sm:h-[300px] md:w-[380px] md:h-[380px] mb-4 md:mb-0"
+            className="rounded-full object-cover w-[280px] h-[280px] md:w-[380px] md:h-[380px] mb-4 md:mb-0"
           />
         </div>
       </div>

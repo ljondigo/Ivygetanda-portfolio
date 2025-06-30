@@ -8,18 +8,20 @@ function About() {
   };
 
   return (
-    <div className="bg-[#757571] flex flex-col md:flex-row items-center justify-center gap-8 py-4 px-4 md:px-4">
-      {/* Profile Image */}
-      <div className="w-full max-w-xs md:max-w-sm flex justify-center">
+    <div className="bg-[#757571] rid grid-cols-1 md:flex-row items-center justify-center gap-8 py-4 px-4 md:px-4">
+      
+      <div className='flex flex-row p-4'>
+        {/* Profile Image */}
+      <div className="w-full mt-8 max-w-xs md:max-w-sm flex justify-center">
         <img
           src="/images/profilepic1.jpeg"
           alt="profile"
-          className="rounded-full object-cover w-[280px] h-[280px] ring-4 ring-[#08DADA] sm:w-[300px] sm:h-[300px]"
+          className="rounded-full object-cover w-[280px] h-[280px] ring-4 ring-[#08DADA]"
         />
       </div>
 
       {/* Text Content */}
-      <div className="w-full md:max-w-2xl text-center md:text-left">
+      <div className="w-full md:max-w-2xl text-center mx-4s md:text-left">
         <h2 id="about" className="text-[#C2C2C2] text-3xl font-bold mb-4">About <span className='text-[#08DADA]'>Me</span></h2>
         <h3 className="text-[#08DADA] text-xl font-bold">Graduate Civil Engineer</h3>
         <p className="text-white font-semibold mb-6 mt-4 text-sm sm:text-base">
@@ -38,9 +40,13 @@ function About() {
                     (ProtaStructure, Prokon, Master series, Civil 3D, Drafting software-AutoCAD)</li>
                 <li>Passionate about mentorship.</li>
             </ul>
-
         </p>
 
+        </div>
+      </div>
+
+
+      <div className='flex flex-col items-center justify-center'>
         <button
           onClick={handleToggle}
           className="bg-[#08DADA] text-white px-6 py-2 rounded-lg font-semibold hover:ring-2 hover:ring-white transition"
@@ -130,7 +136,7 @@ function About() {
                 <li>Autodesk Revit</li>
              </ul>
              <h4 className="text-[#C2C2C2] text-xl font-bold mt-2" >Project Management:</h4>
-             <ul className='text-[#061127] font-bold indent-4'>
+             <ul className='text-[#061127] font-medium indent-4'>
                 <li>Microsoft Project</li>
                 <li>Agile Project Management</li>
                 <li>Kanban</li>
@@ -140,10 +146,10 @@ function About() {
           </div>
           </div>
           
-          
         )}
-        
       </div>
+    
+      
     </div>
   );
 }
