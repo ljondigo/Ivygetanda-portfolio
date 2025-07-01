@@ -114,7 +114,7 @@ function Home() {
         
 
         {/* Profile Image */}
-        <div className="hidden md:flex w-full md:w-1/2 justify-center">
+        <div className="hidden md:flex w-full md:w-1/2 justify-center mt-4">
           <img
             src="/images/profilepic1.jpeg"
             alt="profile"

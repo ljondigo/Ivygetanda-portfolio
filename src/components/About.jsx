@@ -8,9 +8,9 @@ function About() {
   };
 
   return (
-    <div className="bg-[#757571] rid grid-cols-1 md:flex-row items-center justify-center gap-8 py-4 px-4 md:px-4">
+    <div className="bg-[#757571] grid grid-cols-1 items-center justify-center gap-6 py-4 px-4 md:px-4">
       
-      <div className='flex flex-row p-4'>
+      <div className='flex flex-col lg:flex-row p-4 items-center'>
         {/* Profile Image */}
       <div className="w-full mt-8 max-w-xs md:max-w-sm flex justify-center">
         <img
@@ -21,10 +21,10 @@ function About() {
       </div>
 
       {/* Text Content */}
-      <div className="w-full md:max-w-2xl text-center mx-4s md:text-left">
+      <div className="w-full mt-4 md:max-w-2xl text-center mx-4s md:text-left">
         <h2 id="about" className="text-[#C2C2C2] text-3xl font-bold mb-4">About <span className='text-[#08DADA]'>Me</span></h2>
         <h3 className="text-[#08DADA] text-xl font-bold">Graduate Civil Engineer</h3>
-        <p className="text-white font-semibold mb-6 mt-4 text-sm sm:text-base">
+        <p className="text-white font-semibold mb-4 mt-4 text-sm sm:text-base">
             <ul className='list-disc px-8 text-justify'>
                 <li>Graduate Engineer of the Engineers Board of Kenya (EBK)</li>
                 <li>Graduate Member of The Institution of Engineers of Kenya (IEK).</li>
@@ -46,7 +46,7 @@ function About() {
       </div>
 
 
-      <div className='flex flex-col items-center justify-center'>
+      <div className='flex flex-col items-center justify-center text-justify'>
         <button
           onClick={handleToggle}
           className="bg-[#08DADA] text-white px-6 py-2 rounded-lg font-semibold hover:ring-2 hover:ring-white transition"
@@ -55,7 +55,7 @@ function About() {
         </button>
 
         {showMore && (
-          <div className="mt-6 text-left">
+          <div className="container mt-4 text-left flex flex-col items-center w-1/2">
             <h3 className="text-[#C2C2C2] text-2xl font-bold mt-2">Experience</h3>
 
             {/* Job 1 */}
@@ -129,7 +129,7 @@ function About() {
            <div>
              <h3 className="text-[#08DADA] text-2xl font-bold mt-2 ">Tools and Software:</h3>
              <h4 className="text-[#C2C2C2] text-xl font-bold mt-2" >Engineering:</h4>
-             <ul className='text-[#061127] font-bold indent-4'>
+             <ul className='text-[#061127] font-medium indent-4'>
                 <li>AutoCAD</li>
                 <li>Civil 3D</li>
                 <li>Prota Structure</li>
