@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+
+const MotionDot = motion.div;
 
 function FancyCursor() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -12,11 +14,7 @@ function FancyCursor() {
 
     const handleHover = (e) => {
       const target = e.target;
-      if (target.closest('a, button, .cursor-hover, h')) {
-        setIsHovering(true);
-      } else {
-        setIsHovering(false);
-      }
+      setIsHovering(Boolean(target.closest('a, button, input, textarea, .cursor-hover')));
     };
 
     window.addEventListener('mousemove', move);
@@ -29,32 +27,28 @@ function FancyCursor() {
   }, []);
 
   return (
-    <motion.div
-      className="pointer-events-none fixed top-0 left-0 z-[9999] hidden sm:block
-      backdrop-opacity-5 
-      "
+    <MotionDot
+      className="pointer-events-none fixed top-0 left-0 z-[9999] hidden sm:block mix-blend-difference"
       animate={{
-        x: position.x - 12,
-        y: position.y - 12,
-        scale: isHovering ? 2 : 1,
-        opacity: isHovering ? 0 : 2,
+        x: position.x - 10,
+        y: position.y - 10,
+        scale: isHovering ? 1.8 : 1,
         backgroundColor: isHovering ? '#C2C2C2' : '#08DADA',
       }}
-    
       transition={{
         type: 'spring',
-        stiffness: 250,
-        damping: 25,
-        opacity: 0.5,
+        stiffness: 300,
+        damping: 28,
       }}
       style={{
         width: 18,
         height: 18,
         borderRadius: '50%',
-        position: 'absolute',
+        opacity: 0.8,
       }}
     />
   );
 }
+
 
 export default FancyCursor;

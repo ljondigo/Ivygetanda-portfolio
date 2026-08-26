@@ -2,12 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
-
 body {
-  @apply box-border m-0 p-0;
+  @apply box-border m-0 p-0 font-sans;
 }
 
-
 html {
-    scroll-behavior: smooth;
-  }
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+::selection {
+  background-color: #08DADA;
+  color: #061127;
+}
+
+:focus-visible {
+  outline: 2px solid #08DADA;
+  outline-offset: 2px;
+}
+
+/* slim, brand-tinted scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #061127;
+}
+::-webkit-scrollbar-thumb {
+  background: #0D1B3F;
+  border-radius: 9999px;
+  border: 2px solid #061127;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #08DADA;
+}
