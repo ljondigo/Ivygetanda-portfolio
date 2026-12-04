@@ -81,7 +81,7 @@ export default function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="blueprint relative bg-night py-section">
       <div className="frame grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <SectionMark index="10" label="Contact" />
+          <SectionMark index="11" label="Contact" />
           <MaskedLines
             as="h2"
             className="mt-10 font-display text-display-lg font-medium text-ivory"

@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useCallback, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { IMAGES } from '../data/content';
-import { EASE, MaskedImage, MaskedLines, Reveal, SectionMark } from '../components/motion';
+import Lightbox from '../components/Lightbox';
+import { MaskedImage, MaskedLines, Reveal, SectionMark } from '../components/motion';
 
 // Asymmetric placement on a 12-column grid (desktop); stacks on mobile.
 const LAYOUT = [
@@ -11,102 +12,7 @@ const LAYOUT = [
   { key: 'badge', cls: 'md:col-span-6 md:col-start-7 md:mt-10 aspect-[7/5]', pos: 'object-[50%_12%]', sizes: '(min-width: 820px) 50vw, 92vw', dir: 'up' },
 ];
 const ALL = ['grading', 'masonry', 'testpit', 'badge', 'road', 'rebar', 'drawings', 'team', 'survey', 'columns'];
-
-function Lightbox({ index, onClose, onStep }) {
-  const closeRef = useRef(null);
-  const image = IMAGES[ALL[index]];
-
-  useEffect(() => {
-    const prev = document.activeElement;
-    closeRef.current?.focus();
-    document.body.style.overflow = 'hidden';
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowRight') onStep(1);
-      if (e.key === 'ArrowLeft') onStep(-1);
-      if (e.key === 'Tab') {
-        // simple focus trap
-        const nodes = document.querySelectorAll('[data-lightbox] button');
-        const first = nodes[0];
-        const last = nodes[nodes.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKey);
-      prev?.focus?.();
-    };
-  }, [onClose, onStep]);
-
-  return (
-    <motion.div
-      data-lightbox
-      role="dialog"
-      aria-modal="true"
-      aria-label="Field photograph viewer"
-      className="fixed inset-0 z-[100] flex flex-col bg-night/95 backdrop-blur-sm"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.4 }}
-      onClick={onClose}
-    >
-      <div className="frame flex h-[var(--nav-h)] items-center justify-between" onClick={(e) => e.stopPropagation()}>
-        <p className="annot text-steel-300" aria-live="polite">
-          {String(index + 1).padStart(2, '0')} / {String(ALL.length).padStart(2, '0')} — {image.caption}
-        </p>
-        <button ref={closeRef} type="button" onClick={onClose} className="annot px-2 py-2 text-ivory hover:text-teal">
-          Close ✕
-        </button>
-      </div>
-      <div className="relative flex flex-1 items-center justify-center px-4 pb-10">
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={image.src}
-            src={image.src}
-            alt={image.alt}
-            className="max-h-[78vh] max-w-full object-contain"
-            onClick={(e) => e.stopPropagation()}
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5, ease: EASE }}
-          />
-        </AnimatePresence>
-        <button
-          type="button"
-          aria-label="Previous photograph"
-          onClick={(e) => {
-            e.stopPropagation();
-            onStep(-1);
-          }}
-          className="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center border border-ivory/20 bg-night/60 text-ivory hover:border-teal hover:text-teal md:left-8"
-        >
-          ←
-        </button>
-        <button
-          type="button"
-          aria-label="Next photograph"
-          onClick={(e) => {
-            e.stopPropagation();
-            onStep(1);
-          }}
-          className="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center border border-ivory/20 bg-night/60 text-ivory hover:border-teal hover:text-teal md:right-8"
-        >
-          →
-        </button>
-      </div>
-    </motion.div>
-  );
-}
+const ALL_IMAGES = ALL.map((k) => IMAGES[k]);
 
 export default function FieldRecord() {
   const [open, setOpen] = useState(null);
@@ -163,7 +69,7 @@ export default function FieldRecord() {
         </ul>
       </div>
 
-      <AnimatePresence>{open !== null && <Lightbox index={open} onClose={close} onStep={step} />}</AnimatePresence>
+      <AnimatePresence>{open !== null && <Lightbox items={ALL_IMAGES} index={open} onClose={close} onStep={step} label="Field photograph viewer" />}</AnimatePresence>
     </section>
   );
 }
