@@ -17,6 +17,7 @@ const SECTION_TO_NAV = {
   projects: 'projects',
   capabilities: 'projects',
   record: 'projects',
+  awards: 'projects',
   outlook: 'contact',
   contact: 'contact',
 };

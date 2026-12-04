@@ -36,7 +36,7 @@ export default function Outlook() {
       />
 
       <div className="frame">
-        <SectionMark index="09" label="Outlook" />
+        <SectionMark index="10" label="Outlook" />
         <MaskedLines
           as="h2"
           className="mt-10 max-w-[22ch] font-display text-display-lg font-medium text-ivory"

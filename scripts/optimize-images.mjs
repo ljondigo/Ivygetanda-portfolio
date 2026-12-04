@@ -22,6 +22,13 @@ const JOBS = [
   { name: 'badge', src: 'projectpic3.jpeg', crop: [0, 0, 1080, 960], widths: [600, 1000] },
   { name: 'portrait', src: 'profilepic1.jpeg', widths: [600, 1000] },
   { name: 'portrait-alt', src: 'profilepic2.jpeg', widths: [600, 1000] },
+  // Awards & recognition — never cropped; widths never exceed the original
+  { name: 'award-she-certificate', src: 'awards/she-certificate.jpeg', widths: [640, 1080] },
+  { name: 'award-she-plaques', src: 'awards/she-plaques.jpeg', widths: [800, 1600] },
+  { name: 'award-prm-portrait', src: 'awards/prm-portrait.jpeg', widths: [640, 960] },
+  { name: 'award-prm-stage', src: 'awards/prm-stage.jpeg', widths: [640, 1080] },
+  { name: 'award-prm-certificate', src: 'awards/prm-certificate.png', widths: [298] },
+  { name: 'award-ambassador', src: 'awards/ambassador.jpeg', widths: [640, 1080] },
 ];
 
 await mkdir(OUT, { recursive: true });

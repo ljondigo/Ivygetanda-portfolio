@@ -336,6 +336,81 @@ export const RECORD = [
   },
 ];
 
+// ── Awards & recognition ─────────────────────────────────────────────────────
+// Every fact below is read directly off the certificates, plaques and
+// announcement in the photographs. No dates, criteria or claims are added.
+export const AWARDS = [
+  {
+    id: 'she-awards',
+    numeral: 'I',
+    title: 'SHE Awards',
+    facts: [
+      ['Year', '2023'],
+      ['Category', 'Most Promising Founder of The Year — Under 30'],
+      ['Result', 'Winner'],
+    ],
+    images: [
+      {
+        ...img('award-she-plaques', [800, 1600], 'Ivy Getanda holding her SHE Awards 2023 plaque for Most Promising Founder of The Year Under 30 alongside her framed Gender Mainstreaming Awards 2023 certificate', { ratio: 1600 / 1200, caption: 'With the SHE Awards 2023 plaque' }),
+        cls: 'col-span-12 md:col-span-8',
+        sizes: '(min-width: 820px) 44vw, 92vw',
+      },
+      {
+        ...img('award-she-certificate', [640, 1080], 'SHE Awards 2023 certificate congratulating Ivy Getanda for winning Most Promising Founder of The Year Under 30', { ratio: 1080 / 778, caption: 'SHE Awards 2023 winner’s certificate' }),
+        cls: 'col-span-12 sm:col-span-9 sm:col-start-4 md:col-span-4 md:col-start-auto md:mt-28',
+        sizes: '(min-width: 820px) 22vw, 70vw',
+      },
+    ],
+  },
+  {
+    id: 'positive-role-model',
+    numeral: 'II',
+    title: 'Positive Role Model',
+    facts: [
+      ['Programme', 'Gender Mainstreaming Awards'],
+      ['Year', '2023'],
+      ['Category', 'Construction Sector'],
+      ['Result', '1st'],
+    ],
+    images: [
+      {
+        ...img('award-prm-portrait', [640, 960], 'Ivy Getanda smiling at an evening event, holding her framed Gender Mainstreaming Awards 2023 Positive Role Model certificate', { ratio: 960 / 1280, caption: 'On the night, certificate in hand' }),
+        cls: 'col-span-12 sm:col-span-6',
+        sizes: '(min-width: 820px) 30vw, (min-width: 600px) 46vw, 92vw',
+      },
+      {
+        ...img('award-prm-stage', [640, 1080], 'Ivy Getanda on stage among finalists holding framed certificates, beneath a screen headed Positive Role Model – East Africa', { ratio: 1080 / 1332, caption: 'On stage with the Positive Role Model – East Africa finalists' }),
+        cls: 'col-span-12 sm:col-span-6 sm:mt-16',
+        sizes: '(min-width: 820px) 30vw, (min-width: 600px) 46vw, 92vw',
+      },
+      {
+        ...img('award-prm-certificate', [298], 'Framed Gender Mainstreaming Awards 2023 certificate awarded to Ivy Getanda: 1st, Construction Sector, Positive Role Model', { ratio: 298 / 331, caption: 'Certificate — 1st, Construction Sector' }),
+        cls: 'col-span-8 col-start-3 sm:col-span-4 sm:col-start-2 sm:-mt-8 md:max-w-[298px]',
+        sizes: '298px',
+      },
+    ],
+  },
+  {
+    id: 'country-ambassador',
+    numeral: 'III',
+    title: 'Kenya Country Ambassador',
+    facts: [
+      ['Organisation', 'Women in the Built Environment (WITBE)'],
+      ['Role', 'Kenya Country Ambassador'],
+    ],
+    // Ivy's own words, as printed on the announcement.
+    quote: 'The Built Environment presents an arena where women are encouraged to excel.',
+    images: [
+      {
+        ...img('award-ambassador', [640, 1080], 'Women in the Built Environment announcement naming Ivy Getanda as Kenya Country Ambassador, with her portrait and statement', { ratio: 1, caption: 'WITBE ambassador announcement' }),
+        cls: 'col-span-12 md:col-span-10',
+        sizes: '(min-width: 820px) 50vw, 92vw',
+      },
+    ],
+  },
+];
+
+
 // ── Approach (a philosophy, not a documented procedure) ──────────────────────
 export const APPROACH = [
   { no: '01', title: 'Understand', text: 'Read the site before the drawing. Define the problem, the constraints and the people the outcome must serve.', parallel: 'Site investigation' },

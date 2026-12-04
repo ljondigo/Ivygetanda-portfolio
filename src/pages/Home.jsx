@@ -8,6 +8,7 @@ import FieldRecord from '../sections/FieldRecord';
 import Projects from '../sections/Projects';
 import Capabilities from '../sections/Capabilities';
 import Record from '../sections/Record';
+import Awards from '../sections/Awards';
 import Outlook from '../sections/Outlook';
 import Contact from '../sections/Contact';
 import { useDocumentMeta } from '../lib/useDocumentMeta';
@@ -34,6 +35,7 @@ export default function Home() {
       <Projects />
       <Capabilities />
       <Record />
+      <Awards />
       <Outlook />
       <Contact />
     </>
